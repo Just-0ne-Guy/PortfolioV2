@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import CustomCursor from './CustomCursor';
 import './experience.css';
 
 const chapters = [
@@ -97,7 +96,6 @@ export default function ExperienceEffects({ ready }: { ready: boolean }) {
   }, [ready]);
 
   return <>
-    <CustomCursor ready={ready} />
     <div className="exp-progress" aria-hidden="true" data-visible={ready}><div ref={progressBar} /></div>
     <div className="exp-grain" aria-hidden="true" />
     <div className="exp-ambient" aria-hidden="true" />
