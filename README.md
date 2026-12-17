@@ -1,6 +1,12 @@
-# Portfolio V2 — interactive project previews
-Copy only src/components/Projects.tsx and src/components/projects.css into your new portfolio. Do not replace projects.ts or page.tsx. This patch is based on the original Phase 3 files; merge manually if you have made other edits to the same component/CSS.
+# Portfolio 2.0 — GitHub contribution calendar
 
-Add your own screenshots to public/assets, matching each image path in src/data/projects.ts. The original filenames are listed there. If an image fails to load or is missing, the original artwork remains, with no preview button. Hover over the inner browser screen to reveal the image; click/tap or use Enter/Space on the preview button to pin/unpin the image. On desktop an unpinned screenshot stays visible while hovering, then returns to the logo on mouse leave. Reduced motion is respected. Empty GitHub links are hidden.
+Merge the `src` directory into the new portfolio. This replaces only GitHubActivity.tsx and adds a CSS file and a server route. Keep About.tsx, about.css, page.tsx, and other existing files.
 
-No new dependencies. Run npm run dev and check mouse hover, tap, keyboard and missing images. Full build/browser testing must be done in your project.
+1. Create an expiring classic GitHub personal access token at https://github.com/settings/tokens/new with only `read:user` selected. Do not grant repo or write permissions.
+2. In your existing project-root `.env.local`, append `GITHUB_TOKEN=your_token_here`. Keep your existing EmailJS variables. Never use NEXT_PUBLIC_ or publish the token.
+3. Make sure `.env.local` is ignored by Git. Run `git check-ignore .env.local` (it should print `.env.local`). If it doesn't, add `.env.local` to `.gitignore` before committing.
+4. Restart `npm run dev`. Visit http://localhost:3000/api/github. The JSON should contain `total` and `weeks` only. Check your About card.
+5. Keep private contributions enabled on GitHub if you want them counted; GitHub controls visibility and eligibility. The widget only publishes aggregate daily counts, never repo details. The yearly graph is not a commit-only count.
+6. On Vercel, add GITHUB_TOKEN under Settings > Environment Variables (server only), then redeploy. Successful API responses may be cached for 15 minutes plus stale revalidation; counts are not instant. Missing, expired or restricted tokens show an unavailable message, not invented counts. Rotate the token when it expires.
+
+No new npm dependencies. Requires the current Next.js App Router project (including next/server connection), and the existing icon libraries. A static export is not supported because this uses a server route.
