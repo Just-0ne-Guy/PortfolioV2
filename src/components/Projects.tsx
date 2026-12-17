@@ -14,6 +14,8 @@ const filters: Filter[] = ['All', 'Full stack', 'Frontend'];
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [imageReady, setImageReady] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
+  const [previewPinned, setPreviewPinned] = useState(false);
+  const canPreview = Boolean(project.image) && imageReady && !imageFailed;
   const visual = useRef<HTMLDivElement>(null);
   function move(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -40,11 +42,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <div className="work-visual__grid" aria-hidden="true" />
             <div className="work-visual__frame" data-work-parallax>
               <div className="work-browser"><span className="work-browser__dots"><i/><i/><i/></span><span>{project.id} / preview</span><Code size={14} /></div>
-              <div className="work-browser__screen">
+              <div className={`work-browser__screen${canPreview ? ' can-preview' : ''}${canPreview && previewPinned ? ' is-pinned' : ''}`}>
                 <div className="work-fallback" aria-hidden="true"><span>{project.monogram}</span><small>{project.title.toUpperCase()}</small><em>PROJECT ARTWORK</em></div>
-                {!imageFailed && (
+                {project.image && !imageFailed && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={project.image} alt={`${project.title} website screenshot`} loading="lazy" decoding="async" className={imageReady ? 'work-image is-ready' : 'work-image'} onLoad={() => setImageReady(true)} onError={() => setImageFailed(true)} />
+                  <img src={project.image} alt={`${project.title} website screenshot`} loading="lazy" decoding="async" className={imageReady ? 'work-image is-ready' : 'work-image'} onLoad={() => setImageReady(true)} onError={() => { setImageFailed(true); setImageReady(false); setPreviewPinned(false); }} />
+                )}
+                {canPreview && (
+                  <>
+                    <span className="work-preview-hint" aria-hidden="true"><span className="work-preview-hint__hover">Hover to preview</span><span className="work-preview-hint__tap">Tap to preview</span><ArrowUpRight size={12}/></span>
+                    <button type="button" className="work-preview-toggle" aria-label={`Keep ${project.title} screenshot visible`} aria-pressed={previewPinned} onClick={() => setPreviewPinned(value => !value)} />
+                  </>
                 )}
               </div>
             </div>
@@ -59,7 +67,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <ul className="work-tags" aria-label="Technologies">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
           <div className="work-card__links">
             <a className="work-link work-link--primary" href={project.demo} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight size={17}/><span className="sr-only">: {project.title} (new tab)</span></a>
-            <a className="work-link" href={project.github} target="_blank" rel="noopener noreferrer"><FaGithub size={17}/> Source code<span className="sr-only">: {project.title} (new tab)</span></a>
+            {project.github && (<a className="work-link" href={project.github} target="_blank" rel="noopener noreferrer"><FaGithub size={17}/> Source code<span className="sr-only">: {project.title} (new tab)</span></a>)}
           </div>
           <details className="work-details" onToggle={() => requestAnimationFrame(() => ScrollTrigger.refresh())}>
             <summary>Project highlights <ChevronDown size={16}/></summary>
