@@ -35,32 +35,7 @@ export const projects: Project[] = [
     accent: "#f04455",
     monogram: "N",
   },
-  {
-    id: "x-clone",
-    title: "X Clone",
-    category: "Full stack",
-    tagline: "A connected social experience.",
-    description:
-      "A social media application with posting, likes, comments, notifications, following and customizable profiles.",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Clerk",
-      "Prisma",
-      "Supabase",
-    ],
-    highlights: [
-      "User authentication and profiles",
-      "Posts, likes and comments",
-      "Following and notifications",
-    ],
-    image: "/assets/Xdemo.png",
-    github: "https://github.com/Just-0ne-Guy/X-Clone",
-    demo: "https://x-clone-git-main-chris-projects-7a51160a.vercel.app/",
-    accent: "#9bb9e6",
-    monogram: "X",
-  },
+  
   {
     id: "flixly",
     title: "Flixly",
@@ -99,5 +74,31 @@ export const projects: Project[] = [
     demo: "https://skinstric-sand.vercel.app/",
     accent: "#e2e8f0",
     monogram: "S",
+  },
+  {
+    id: "x-clone",
+    title: "X Clone",
+    category: "Full stack",
+    tagline: "A connected social experience.",
+    description:
+      "A social media application with posting, likes, comments, notifications, following and customizable profiles.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Clerk",
+      "Prisma",
+      "Supabase",
+    ],
+    highlights: [
+      "User authentication and profiles",
+      "Posts, likes and comments",
+      "Following and notifications",
+    ],
+    image: "/assets/Xdemo.png",
+    github: "https://github.com/Just-0ne-Guy/X-Clone",
+    demo: "https://x-clone-git-main-chris-projects-7a51160a.vercel.app/",
+    accent: "#9bb9e6",
+    monogram: "X",
   },
 ];

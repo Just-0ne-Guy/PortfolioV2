@@ -8,7 +8,7 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import emailjs from '@emailjs/browser';
 import './contact.css';
 
-const EMAIL = 'Cmatthew2402@gmail.com';
+const EMAIL = 'Cmaffei2402@gmail.com';
 const LINKS = [
   { label: 'GitHub', detail: 'Explore my code', href: 'https://github.com/Just-0ne-Guy', Icon: FaGithub },
   { label: 'LinkedIn', detail: 'Connect with me', href: 'https://www.linkedin.com/in/chris-maffei-a584b9289/', Icon: FaLinkedinIn },

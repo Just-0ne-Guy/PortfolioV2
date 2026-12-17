@@ -694,3 +694,17 @@
     animation: none;
   }
 }
+
+.bento-approach {
+  justify-content: center;
+  gap: 18px;
+}
+
+.bento-approach .code-window {
+  margin: 0;
+}
+
+.bento-approach .bento-card__top,
+.bento-approach p {
+  margin: 0;
+}
