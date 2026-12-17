@@ -22,7 +22,7 @@ export const projects: Project[] = [
     technologies: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Stripe'],
     highlights: ['Authentication and account management', 'Video previews and API integration', 'Subscription and payment flows'],
     image: '/assets/Screenshot 2026-02-21 174142.png',
-    github: 'https://github.com/Just-0ne-Guy/NetflixClone', demo: 'https://netflix-clone-git-main-chris-projects-7a51160a.vercel.app/', accent: '#f04455', monogram: 'N',
+    github: 'https://github.com/Just-0ne-Guy/NetflixClone', demo: 'https://netflix-clone-eight-pi-48.vercel.app/', accent: '#f04455', monogram: 'N',
   },
   {
     id: 'x-clone', title: 'X Clone', category: 'Full stack', tagline: 'A connected social experience.',
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     technologies: ['React', 'JavaScript', 'CSS', 'REST API'],
     highlights: ['Movie search and results', 'Detailed movie information', 'Integration with movie APIs'],
     image: '/assets/Screenshot 2026-02-21 173928.png',
-    github: 'https://github.com/Just-0ne-Guy/Final-React-Project', demo: 'https://final-react-project-git-main-chris-projects-7a51160a.vercel.app/', accent: '#a78bfa', monogram: 'F.',
+    github: 'https://github.com/Just-0ne-Guy/Final-React-Project', demo: 'https://final-react-project-git-main-chris-projects-7a51160a.vercel.app/', accent: '#a78bfa', monogram: 'F',
   },
   {
     id: 'library', title: 'Library', category: 'Frontend', tagline: 'A modern online bookstore.',
@@ -46,6 +46,6 @@ export const projects: Project[] = [
     technologies: ['HTML', 'CSS', 'JavaScript', 'React'],
     highlights: ['Responsive storefront layout', 'Book listing and pricing UI', 'Ratings and sale indicators'],
     image: '/assets/library.png',
-    github: 'https://github.com/Just-0ne-Guy/Library-React-Project', demo: 'https://library-react-project-git-main-chris-projects-7a51160a.vercel.app/', accent: '#eab879', monogram: 'L.',
+    github: 'https://github.com/Just-0ne-Guy/Library-React-Project', demo: 'https://library-react-project-git-main-chris-projects-7a51160a.vercel.app/', accent: '#eab879', monogram: 'L',
   },
 ];
