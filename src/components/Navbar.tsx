@@ -11,7 +11,7 @@ export default function Navbar() {
         <div className="nav__links">
           {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
-        <a className="nav__resume" href="/assets/Chris_Maffei_Resume.pdf" target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a className="nav__resume" href="/assets/Chris_Maffei_Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} aria-hidden="true" /></a>
       </nav>
     </header>
   );

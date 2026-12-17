@@ -9,6 +9,7 @@ import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import SmoothScroll from '../components/SmoothScroll';
+import ExperienceEffects from '../components/ExperienceEffects';
 
 export default function Home() {
   const [ready, setReady] = useState(false);
@@ -17,6 +18,7 @@ export default function Home() {
     <>
       <Preloader onComplete={() => setReady(true)} />
       <SmoothScroll />
+      <ExperienceEffects ready={ready} />
       <div data-ready={ready}>
         <Navbar />
         <main id="main-content">
