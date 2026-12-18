@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import "./experience.css";
+import "./custom-cursor.css";
 
 /** A decorative cursor follower. The browser's native pointer remains available. */
 export default function CustomCursor({ ready }: { ready: boolean }) {

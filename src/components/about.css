@@ -1,4 +1,4 @@
-/* Phase 2 — scoped styles, independent of the original hero. */
+/* About and bento cards */
 .about-section {
   position: relative;
   isolation: isolate;
@@ -206,29 +206,39 @@
 .bento-profile {
   min-height: 310px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   text-align: center;
+  gap: 16px;
+}
+/* Prioritize the profile's extra heading clearance at every breakpoint. */
+.bento-card.bento-profile {
+  padding-top: 60px;
 }
 .bento-profile .bento-card__top {
   align-self: stretch;
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  right: 26px;
 }
 .profile-orbit {
   position: relative;
-  width: 146px;
-  height: 146px;
+  width: 174px;
+  height: 174px;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+  margin-bottom: 0;
 }
 .profile-orbit__ring {
   position: absolute;
-  inset: 5px;
-  border: 1px solid #60a5fa38;
+  inset: 8px;
+  border: 1px solid #60a5fa60;
   border-radius: 50%;
 }
 .profile-orbit__ring--outer {
-  inset: -6px;
-  border-style: dashed;
-  border-color: #60a5fa25;
+  inset: 0;
+  border: 1px dashed #60a5fa45;
   animation: bento-orbit 24s linear infinite;
 }
 .profile-orbit > i {
@@ -237,10 +247,11 @@
   height: 7px;
   border-radius: 50%;
   background: #60a5fa;
-  box-shadow: 0 0 12px #60a5fa;
-  top: 69px;
-  left: 1px;
-  transform-origin: 72px 4px;
+  box-shadow: 0 0 15px #60a5fa;
+  top: 83.5px;
+  left: 5px;
+  z-index: 3;
+  transform-origin: 82px 3.5px;
   animation: bento-orbit 9s linear infinite;
 }
 @keyframes bento-orbit {
@@ -249,11 +260,10 @@
   }
 }
 .profile-monogram {
-  width: 110px;
-  height: 110px;
-  display: grid;
-  place-content: center;
+  width: 132px;
+  height: 132px;
   display: flex;
+  align-content: center;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -261,15 +271,23 @@
   border: 1px solid #60a5fa40;
   font: 700 43px var(--font-heading);
   letter-spacing: -0.1em;
+  overflow: hidden;
+  box-shadow: 0 0 30px #60a5fa25;
 }
-.profile-monogram span {
-  color: var(--blue);
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  filter: brightness(1.1);
+  transform: none;
 }
 .profile-info h3 {
   font-size: 27px;
 }
 .profile-info p {
-  margin: 5px 0;
+  margin: 4px 0;
 }
 .profile-info > span {
   display: inline-flex;
@@ -315,12 +333,6 @@
   font-size: 12px;
   margin-top: 5px;
 }
-.activity-chart {
-  display: grid;
-  grid-template-columns: repeat(15, minmax(0, 1fr));
-  gap: 5px;
-  margin-top: auto;
-}
 .activity-cell {
   display: block;
   aspect-ratio: 1;
@@ -344,29 +356,16 @@
 .activity-cell--4 {
   background: #75b9ff;
 }
-.activity-cell--pending {
-  background: #181e28;
-}
-.activity-foot {
-  display: flex;
-  justify-content: space-between;
-  color: #a0a9b9;
-  font: 10px var(--font-mono);
-  margin-top: -9px;
-}
-.bento-github .activity-note {
-  font-size: 11px;
-  margin-top: -7px;
-}
 .bento-approach {
-  gap: 12px;
+  justify-content: center;
+  gap: 18px;
 }
 .code-window {
   border: 1px solid #ffffff13;
   background: #090c12;
   border-radius: 10px;
   overflow: hidden;
-  margin: 4px 0 auto;
+  margin: 0;
 }
 .code-window__bar {
   display: flex;
@@ -427,6 +426,10 @@
   50% {
     opacity: 0;
   }
+}
+.bento-approach .bento-card__top,
+.bento-approach p {
+  margin: 0;
 }
 .bento-approach h3 {
   font-size: 26px;
@@ -591,120 +594,4 @@
   .code-caret {
     animation: none;
   }
-}
-.profile-monogram {
-  overflow: hidden;
-  box-shadow: 0 0 30px #60a5fa20;
-}
-
-.profile-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  filter: brightness(1.1);
-  transform: none;
-}
-
-
-.bento-profile {
-  justify-content: center;
-  gap: 16px;
-  padding-top: 60px;
-}
-
-.bento-profile .bento-card__top {
-  position: absolute;
-  top: 26px;
-  left: 26px;
-  right: 26px;
-}
-
-.profile-monogram {
-  width: 124px;
-  height: 124px;
-}
-
-.profile-orbit {
-  margin-bottom: 0;
-  flex-shrink: 0;
-}
-
-.profile-info p {
-  margin: 4px 0;
-}
-
-
-
-.profile-orbit {
-  position: relative;
-  width: 174px;
-  height: 174px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  margin-bottom: 0;
-}
-
-.profile-monogram {
-  width: 132px;
-  height: 132px;
-  overflow: hidden;
-  border-radius: 50%;
-  box-shadow: 0 0 30px #60a5fa25;
-}
-
-.profile-orbit__ring {
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #60a5fa60;
-  border-radius: 50%;
-}
-
-.profile-orbit__ring--outer {
-  inset: 0;
-  border: 1px dashed #60a5fa45;
-  animation: bento-orbit 24s linear infinite;
-}
-
-.profile-orbit > i {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  top: 83.5px;
-  left: 5px;
-  z-index: 3;
-  border-radius: 50%;
-  background: #60a5fa;
-  box-shadow: 0 0 15px #60a5fa;
-  transform-origin: 82px 3.5px;
-  animation: bento-orbit 9s linear infinite;
-}
-
-@keyframes bento-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .profile-orbit__ring--outer,
-  .profile-orbit > i {
-    animation: none;
-  }
-}
-
-.bento-approach {
-  justify-content: center;
-  gap: 18px;
-}
-
-.bento-approach .code-window {
-  margin: 0;
-}
-
-.bento-approach .bento-card__top,
-.bento-approach p {
-  margin: 0;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import './preloader.css';
 
 export default function Preloader({ onComplete }: { onComplete: () => void }) {
   const root = useRef<HTMLDivElement>(null);

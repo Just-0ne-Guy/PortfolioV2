@@ -1,0 +1,83 @@
+.exp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  will-change: transform;
+}
+.exp-cursor[data-visible="true"] {
+  opacity: 1;
+}
+.exp-cursor__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #93c5fd99;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.22s,
+    height 0.22s,
+    background 0.22s,
+    border-color 0.22s,
+    transform 0.16s;
+  box-shadow: 0 0 14px #60a5fa1a;
+}
+.exp-cursor__ring span {
+  position: absolute;
+  top: calc(100% + 8px);
+  font: 9px var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+  color: #c4dfff;
+  background: #0b1020e8;
+  padding: 3px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.exp-cursor__ring span:empty {
+  display: none;
+}
+.exp-cursor[data-mode="action"] .exp-cursor__ring {
+  width: 49px;
+  height: 49px;
+  background: #60a5fa0d;
+  border-color: #a7d4ffcc;
+}
+.exp-cursor[data-mode="preview"] .exp-cursor__ring {
+  width: 58px;
+  height: 58px;
+  border-style: dashed;
+  border-color: #60a5fa99;
+}
+.exp-cursor[data-pressed="true"] .exp-cursor__ring {
+  transform: translate(-50%, -50%) scale(0.77);
+}
+/* Scoped magnetic attraction, independent of the hero's GSAP transforms. */
+.nav__resume,
+.portfolio-footer__social a {
+  translate: var(--exp-mx, 0px) var(--exp-my, 0px);
+}
+@media (hover: none), (pointer: coarse) {
+  .exp-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-cursor {
+    display: none !important;
+  }
+  .nav__resume,
+  .portfolio-footer__social a {
+    translate: none !important;
+  }
+}

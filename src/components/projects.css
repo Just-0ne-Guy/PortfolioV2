@@ -11,7 +11,7 @@
 
 /* Interactive project preview — artwork first, screenshot on hover or activation. */
 .work-browser__screen .work-fallback{transition:opacity .48s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
-.work-browser__screen .work-image{opacity:0;transform:scale(1.045);pointer-events:none}
+.work-browser__screen .work-image{transform:scale(1.045);pointer-events:none}
 .work-browser__screen.is-pinned .work-image.is-ready{opacity:1;transform:scale(1)}
 .work-browser__screen.is-pinned .work-fallback{opacity:0;transform:scale(.97)}
 .work-preview-toggle{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation}

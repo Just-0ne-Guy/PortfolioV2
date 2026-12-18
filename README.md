@@ -1,12 +1,29 @@
-# Portfolio 2.0 — GitHub contribution calendar
+# Portfolio V2 — CSS cleanup
 
-Merge the `src` directory into the new portfolio. This replaces only GitHubActivity.tsx and adds a CSS file and a server route. Keep About.tsx, about.css, page.tsx, and other existing files.
+This is a targeted update based on your uploaded portfolio-src.zip. It is NOT a full project.
 
-1. Create an expiring classic GitHub personal access token at https://github.com/settings/tokens/new with only `read:user` selected. Do not grant repo or write permissions.
-2. In your existing project-root `.env.local`, append `GITHUB_TOKEN=your_token_here`. Keep your existing EmailJS variables. Never use NEXT_PUBLIC_ or publish the token.
-3. Make sure `.env.local` is ignored by Git. Run `git check-ignore .env.local` (it should print `.env.local`). If it doesn't, add `.env.local` to `.gitignore` before committing.
-4. Restart `npm run dev`. Visit http://localhost:3000/api/github. The JSON should contain `total` and `weeks` only. Check your About card.
-5. Keep private contributions enabled on GitHub if you want them counted; GitHub controls visibility and eligibility. The widget only publishes aggregate daily counts, never repo details. The yearly graph is not a commit-only count.
-6. On Vercel, add GITHUB_TOKEN under Settings > Environment Variables (server only), then redeploy. Successful API responses may be cached for 15 minutes plus stale revalidation; counts are not instant. Missing, expired or restricted tokens show an unavailable message, not invented counts. Rotate the token when it expires.
+## Install (keep your existing project)
 
-No new npm dependencies. Requires the current Next.js App Router project (including next/server connection), and the existing icon libraries. A static export is not supported because this uses a server route.
+1. Back up your current work (e.g. commit your changes on your existing Git branch or copy the src folder).
+2. Extract this archive, then copy the included src folder into the root of your existing project. Merge the folders and replace the matching files. Do not delete your existing src folder. The archive contains only the files that changed.
+3. Keep your existing assets, package.json, lockfile, and .env.local unchanged. No new packages or credentials are required.
+4. Stop any running server. Run npm run build, then npm start.
+5. Check desktop and mobile. Verify the orbit and profile image, GitHub activity cells, hover and pinned project previews, navigation, glow, contact form status and reduced-motion settings. Re-run Lighthouse on the production build.
+
+## Changes
+
+- Remove placeholder section/footer CSS that is no longer referenced.
+- Remove obsolete full-year GitHub calendar, old chart and loading-state rules; merge the final 30-day calendar declarations without changing the existing effective mobile spacing.
+- Consolidate the profile orbit, portrait, profile-details and approach-card CSS to their final values. Keep the 60px profile top padding at mobile breakpoints.
+- Merge the mobile globe hide rule into the existing 700px media query; the desktop WebGL scene is untouched.
+- Remove a redundant project screenshot opacity declaration; hover, tap, pinned and ready states remain unchanged.
+- Move the disabled preloader and custom cursor styles into their own component-local imports. Neither component is activated; the original TSX files remain available if you later choose to restore either feature.
+- Remove the unused preloader and useState imports from the page. Keep the existing ready = true behavior and all active animation hooks.
+
+## Scope and verification
+
+The original six active stylesheets contain 51,397 bytes and 495 leaf rules; the cleaned active stylesheets contain 45,283 bytes and 435 leaf rules (about 12% less raw source). These counts exclude optional stylesheets for inactive features and do not predict compressed production bundle size or Lighthouse score.
+
+Static structural checks passed (balanced CSS blocks/declarations, local CSS imports resolve, removed class selectors are not referenced by live JSX, dynamic class selectors remain, and unrelated files are unchanged). The full Next.js build and browser rendering were not verified here: the upload contains only src, not dependencies/assets, and the local browser executable was unavailable. Please complete step 4 and 5 on your own project before deployment.
+
+If you want to undo the cleanup, restore the original versions of the changed files and remove the two new optional component stylesheets.
