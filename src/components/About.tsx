@@ -138,7 +138,7 @@ export default function About() {
 
                 <div className="profile-monogram">
                   <img
-                    src="/assets/profilePic.png"
+                    src="/assets/ProfilePic.webp"
                     alt="Chris Maffei"
                     className="profile-image"
                   />

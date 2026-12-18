@@ -29,7 +29,7 @@ export const projects: Project[] = [
       "Video previews and API integration",
       "Subscription and payment flows",
     ],
-    image: "/assets/Netflixdemo.png",
+    image: "/assets/Netflixdemo.webp",
     github: "https://github.com/Just-0ne-Guy/NetflixClone",
     demo: "https://netflix-clone-eight-pi-48.vercel.app/",
     accent: "#f04455",

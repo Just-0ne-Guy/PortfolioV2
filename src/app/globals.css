@@ -616,3 +616,9 @@ button:focus-visible {
     transform: none;
   }
 }
+
+@media (max-width: 700px) {
+  .hero__visual {
+    display: none;
+  }
+}

@@ -12,11 +12,11 @@ import SmoothScroll from '../components/SmoothScroll';
 import ExperienceEffects from '../components/ExperienceEffects';
 
 export default function Home() {
-  const [ready, setReady] = useState(false);
+  const ready = true;
 
   return (
     <>
-      <Preloader onComplete={() => setReady(true)} />
+      {/* <Preloader onComplete={() => setReady(true)} /> */}
       <SmoothScroll />
       <ExperienceEffects ready={ready} />
       <div data-ready={ready}>
