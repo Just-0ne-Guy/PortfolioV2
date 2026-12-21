@@ -97,7 +97,7 @@ export const projects: Project[] = [
     ],
     image: "/assets/Xdemo.png",
     github: "https://github.com/Just-0ne-Guy/X-Clone",
-    demo: "https://x-clone-git-main-chris-projects-7a51160a.vercel.app/",
+    demo: "https://x-clone-phi-two.vercel.app/",
     accent: "#9bb9e6",
     monogram: "X",
   },
